@@ -191,13 +191,17 @@ Artículos relacionados:
 
 ##  Operaciones de bits
 
-**Compilador/versión:** gcc version 4.3.5 (GCC)
-**Parámetros de compilación:**
+* **Compilador/versión:** gcc version 4.3.5 (GCC)
+* **Parámetros de compilación:**
+```
 avr-gcc -DMMCU=1 -DF_CPU=18432000UL -mmcu=atmega88 -O2 -g -Wall
-**Condiciones:**
+```
+* **Condiciones:**
+```
 pin->pin es uint8_t
 pin->bit es uint8_t
-**Diagnóstico:**
+```
+* **Diagnóstico:**
 En este ejemplo pin->pin es un port (address 9) y pin->bit = 2.
 
 ```
@@ -237,10 +241,10 @@ Artículos relacionados:
 
 ## División y aritmética modular
 
-**Compilador/versión:** --
-**Parámetros de compilación:** --
-**Condiciones:** --
-**Diagnóstico:**
+* **Compilador/versión:** --
+* **Parámetros de compilación:** --
+* **Condiciones:** --
+* **Diagnóstico:**
 Para obtener el módulo, también conocido como resto de la división entera, es necesario hacer una división. Fuimos a la hoja de datos para conocer cuánto tardaba la instrucción de división y para nuestra sorpresa nos encontramos con que la arquitectura AVR de 8 bits no posee una instrucción de división. Al observar esto, lo primero que hicimos fue ver qué código genera el compilador cuando usamos una división. Por ejemplo, para el siguiente código:
 
 ```
@@ -300,11 +304,13 @@ Artículos relacionados:
 
 ## Excluir funciones no usadas en link estático
 
-**Compilador/versión:** gcc
-**Parámetros de compilación:** 
+* **Compilador/versión:** gcc
+* **Parámetros de compilación:** 
+```
 -O2 -g -Wall -fdata-sections -ffunction-sections -Wl,-gc-sections,-print-gc-sections
-**Condiciones:** --
-**Diagnóstico:**
+```
+* **Condiciones:** --
+* **Diagnóstico:**
 Para no ocupar mucho espacio con código innecesario deseamos incluir en el linkeo final sólo aquellas funciones que son usadas por nuestro programa.
 Esto se puede lograr armando una biblioteca de código pero sólo si cada función se compila en un archivo objeto separado.
 La otra forma es dejar que el linker identifique y elimine el código muerto usando las siguientes opciones:
