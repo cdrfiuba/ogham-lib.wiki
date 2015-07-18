@@ -22,3 +22,8 @@ void main(void)
     set(&PORTC, PIN7);  // llamado a la función
 }
 ```
+Listado del assembler de salida:
+
+Sin optimización
+
+```
